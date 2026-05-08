@@ -1,3 +1,4 @@
+import React from "react"; // Asegúrate de importar React
 import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
 import type { DatosDemograficos } from "../../types/interfaces";
@@ -7,6 +8,7 @@ interface ExcelExportButtonProps {
   fileName?: string;
   buttonLabel?: string;
   title?: string;
+  disabled?: boolean;
 }
 
 export const ExcelExportButton: React.FC<ExcelExportButtonProps> = ({
@@ -14,8 +16,10 @@ export const ExcelExportButton: React.FC<ExcelExportButtonProps> = ({
   title = "",
   fileName = `datos-demograficos-${title}.xlsx`,
   buttonLabel = "Exportar datos a Excel",
+  disabled = false,
 }) => {
   const handleExport = async () => {
+    if (disabled) return;
     try {
       // 1. Crear nuevo workbook
       const workbook = new ExcelJS.Workbook();
@@ -120,9 +124,26 @@ export const ExcelExportButton: React.FC<ExcelExportButtonProps> = ({
     }
   };
 
+  //10.Botón exportar datos deahabilitado
+
   return (
-    <button onClick={handleExport} className={`btn btn-primary`}>
+
+    <button
+      onClick={handleExport}
+      disabled={disabled}
+      className={`w-full py-3 text-[11px] font-black uppercase tracking-widest text-white rounded-md transition-all 
+        ${disabled 
+          ? "bg-[#E846A8] opacity-40 cursor-not-allowed shadow-none" 
+          : "bg-[#E846A8] hover:bg-[#d43d96] shadow-md active:scale-95"
+        }`}
+    >
       {buttonLabel}
     </button>
+
   );
+
+  
+
+
+
 };
