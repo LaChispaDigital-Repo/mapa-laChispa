@@ -2,7 +2,6 @@ import { useMapStore } from "../../store/useMapStore";
 import { CustomPieChart } from "./Charts/CustomPieChart";
 import { CustomBarChart } from "./Charts/CustomBarChart";
 import { Loader } from "../common/Loader";
-import {ExcelExportButton} from "../DataDisplay/ExcelExportButton"
 
 export const ShowInfo = () => {
   const clearFilters = useMapStore((state) => state.clearFilters);
@@ -55,36 +54,6 @@ export const ShowInfo = () => {
           <CustomBarChart data={barData} />
         </div>
       </div>
-
-
-      <div className="border-t border-gray-100 bg-gray-50 p-6 mt-4 space-y-4">
-        <div className="w-full">
-          <ExcelExportButton 
-            data={demographicData} 
-            buttonLabel="Exportar datos a excel"
-            disabled={true} 
-          />
-        </div>
-
-        <div className="text-center space-y-1">
-          <div className="text-[10px] text-black-500 font-medium">
-            Fuente: 
-            <a 
-              href="https://www.ine.gob.cl/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="ml-1 text-blue-500 hover:underline"
-            >
-              INE
-            </a>
-            <span className="mx-2">|</span>
-            <span>Fecha de actualización: 15 de junio 2018</span>
-          </div>
-        </div>
-      </div>
-      
-
     </div>
-
   );
 };
