@@ -4,7 +4,6 @@
     themes: cupcake, bumblebee, emerald, corporate, synthwave, retro, cyberpunk, valentine, fantasy, winter, autumn, forest, business, acid, dracula, black, lofi, pastel, wireframe, night, coffee, lemonade, dim, aqua, light, dark, garden, luxury, fantasy, retro, synthwave, cyberpunk, valentine, winter, autumn, forest, business, acid, dracula, black, lofi, pastel, wireframe, night, coffee, lemonade;
 }
 
-
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   background-color: #242424;
@@ -27,44 +26,4 @@
   flex-direction: row;
   height: 100%;
   width: 100%;
-}
-
-/* index.css adicional */
-:root {
-  background-color: #ffffff;
-  color: #000000;
-}
-
-/* Normalización de Selectores para Sidebar Blanco */
-.select, .input {
-  background-color: #ffffff ;
-  color: #000000 ;
-  border-color: #e5e7eb;
-  font-size: 0.875rem ;
-}
-
-.select:focus, .input:focus {
-  border-color: #E846A8;
-  outline: none;
-}
-
-/* Contenedor del Mapa */
-.map-container {
-  height: 100%;
-  width: 100%;
-  background-color: #f3f4f6;
-}
-
-
-/* fondos blancos y texto negro en inputs y selects */
-input, select {
-  background-color: white ;
-  color: black ;
-}
-
-/* Estilo para el estado deshabilitado */
-input:disabled, select:disabled {
-  background-color: #f3f4f6;
-  color: #9ca3af ;
-  cursor: not-allowed;
 }

@@ -42,6 +42,3 @@ export const AddressSearch = () => {
     </div>
   );
 };
-
-
-
